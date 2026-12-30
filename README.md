@@ -1,2 +1,11 @@
-# find-a-company
-A modern, responsive company directory and search portal designed to help users find and explore registered companies easily. The interface provides company information, registration details, incorporation dates, paid-up capital, and company status in a clean, dark-themed layout.
+# Company search
+
+Search 600 made-up companies by name, former name or number. Plain HTML, CSS and JavaScript; no build step.
+
+- `search.js`: cleaning, spelling tolerance and ranking
+- `app.js`: loading, filters and display
+- `test.js`: search checks (`node test.js`)
+
+Run locally: open `index.html`. The page reads `data.js`, a copy of `companies.csv`; regenerate it if the CSV changes.
+
+Limits: searches in the browser, which suits 600 rows; a full registry would need a server-side search index.

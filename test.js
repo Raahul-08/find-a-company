@@ -1,0 +1,15 @@
+const fs=require('fs'), {search,parseCSV}=require('./search.js');
+const list=parseCSV(fs.readFileSync('companies.csv','utf8'));
+const first=q=>search(list,q)[0]?.c;
+let failed=0;
+const check=(label,ok)=>{console.log(ok?'pass':'FAIL',label);if(!ok)failed++;};
+check('typo',first('bluepeek infra')?.name.startsWith('Bluepeak'));
+check('swapped letters',first('Quillno Agro')?.name.startsWith('Quillon'));
+check('old name',search(list,'Everline Foods').some(r=>r.why==='old name'));
+check('split word',search(list,'blue peak').some(r=>r.c.name.startsWith('Bluepeak')));
+check('number',first('u26441rj1988plc100137')?.company_number==='U26441RJ1988PLC100137');
+check('nonsense',search(list,'zzzzqqqq').length===0);
+check('suffix only',search(list,'pvt ltd').length===0);
+check('typo is labelled',search(list,'Kaveriya Tradng')[0]?.why==='similar spelling');
+check('repeated letters',search(list,'zzzz').length===0);
+process.exit(failed?1:0);
